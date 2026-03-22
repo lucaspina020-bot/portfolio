@@ -1,0 +1,109 @@
+/* ============================================================
+   global.css — Tokens de Design, Reset, Tipografia
+   Lucas Bittencourt de Oliveira Pina — Portfólio 2025
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+
+:root {
+  /* Cores principais */
+  --bg:        #07070e;
+  --bg2:       #0c0c18;
+  --surface:   #10101e;
+  --surf2:     #15152a;
+  --border:    #1e1e36;
+  --border2:   #2a2a4a;
+  --text:      #eeeeff;
+  --muted:     #7070a0;
+  --dim:       #3a3a60;
+
+  /* Acentos */
+  --accent:    #6c63ff;
+  --accent-h:  #5549e0;
+  --green:     #00e5b4;
+  --red:       #ff4d6d;
+  --amber:     #f59e0b;
+
+  /* Glows */
+  --glow-a:    rgba(108,99,255,0.18);
+  --glow-g:    rgba(0,229,180,0.12);
+
+  /* Tipografia */
+  --ff-h:   'Syne', sans-serif;
+  --ff-m:   'Space Mono', monospace;
+  --ff-b:   'DM Sans', sans-serif;
+
+  /* Raios */
+  --r:   12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  /* Transições */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--ff-b); background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; line-height: 1.65; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+::selection { background: rgba(108,99,255,0.25); color: var(--text); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── Grain overlay ── */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+/* ── Grid de fundo ── */
+.bg-grid {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(108,99,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108,99,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Orbs decorativos ── */
+.bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.09; animation: orb-drift 22s ease-in-out infinite alternate; }
+.orb-1 { width: 700px; height: 700px; background: var(--accent); top: -250px; right: -200px; animation-duration: 28s; }
+.orb-2 { width: 500px; height: 500px; background: var(--green);  bottom: -150px; left: -180px; animation-duration: 22s; animation-delay: -10s; }
+.orb-3 { width: 350px; height: 350px; background: var(--red);    top: 45%; left: 45%; opacity: 0.05; animation-duration: 18s; animation-delay: -5s; }
+
+/* ── Animações ── */
+@keyframes orb-drift { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(30px,20px) scale(1.06)} }
+@keyframes fade-in   { from{opacity:0} to{opacity:1} }
+@keyframes slide-up  { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+@keyframes spin      { to{transform:rotate(360deg)} }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.82)} }
+@keyframes blink     { 0%,100%{opacity:1} 50%{opacity:0.2} }
+@keyframes float-y   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes glimmer   { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes ring-pop  { from{transform:scale(0.5);opacity:0} to{transform:scale(1);opacity:1} }
+
+/* ── Scroll reveal ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+
+/* ── Tipografia helpers ── */
+h1, h2, h3, h4 { font-family: var(--ff-h); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.lbl { font-family: var(--ff-m); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+
+/* ── Divisor ── */
+.divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border2), transparent); }
+
+/* ── Responsivo ── */
+@media(max-width:768px) { html { font-size: 15px; } }
+@media(max-width:480px) { html { font-size: 14px; } }

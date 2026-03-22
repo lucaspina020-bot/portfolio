@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AgroSense — Dashboard</title>
+  <link rel="stylesheet" href="../css/agrosense.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+    .charts-row{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px}
+    .user-chip{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--border);border-radius:100px;padding:3px 10px 3px 4px}
+    .uav{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2a5c35,var(--green2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.68rem;color:#001a06}
+    .unm{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted)}
+    .btn-logout{font-family:'Space Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:var(--red);padding:4px 10px;border-radius:6px;cursor:pointer;transition:all 0.2s}
+    .btn-logout:hover{background:rgba(248,113,113,0.2)}
+    .admin-badge{background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.25);color:var(--amber);font-family:'Space Mono',monospace;font-size:9px;padding:2px 8px;border-radius:100px;letter-spacing:0.08em;text-transform:uppercase}
+    .alert-banner{display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--r,10px);background:var(--er-bg);border:1px solid var(--er-b);color:var(--red);font-size:0.82rem;margin-bottom:12px}
+    .alert-banner.show{display:flex}
+    .modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);z-index:500;align-items:center;justify-content:center}
+    .modal-ov.open{display:flex;animation:fadeIn 0.2s ease}
+    .modal{background:var(--surf);border:1px solid var(--border2);border-radius:18px;width:90vw;max-width:460px;padding:1.8rem;box-shadow:0 24px 64px rgba(0,0,0,0.5)}
+    .modal-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1.3rem}
+    .modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:1.3rem}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .fg{display:flex;flex-direction:column;gap:5px}
+    .fl{font-family:'Space Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
+    .fi{background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:8px;padding:8px 10px;color:var(--text);font-size:13px;outline:none;font-family:'DM Sans',sans-serif;transition:border-color 0.2s}
+    .fi:focus{border-color:var(--green)} select.fi option{background:var(--surf2)}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .chart-box{position:relative;height:220px}
+    .doughnut-box{position:relative;height:180px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="brand-area">
+      <div class="brand-logo">🐄</div>
+      <div><div class="brand-title">AgroSense</div><div class="brand-sub">Dashboard</div></div>
+    </div>
+    <div class="topbar-right">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)" id="clock">--:--:--</div>
+      <span class="admin-badge" id="roleBadge" style="display:none">Admin</span>
+      <div class="user-chip"><div class="uav" id="uav">?</div><span class="unm" id="unm">—</span></div>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+  </div>
+
+  <a href="../../index.html" class="back-link">← Portfólio</a>
+
+  <!-- Alert banner -->
+  <div class="alert-banner" id="alertBanner"><span>⚠</span><span id="alertMsg">Animais precisam de atenção!</span></div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi-card" style="--kpi-color:var(--green)"><div class="kpi-label">Total de Animais</div><div class="kpi-value" id="kTotal">—</div><span class="kpi-badge ok" id="bTotal">—</span></div>
+    <div class="kpi-card" style="--kpi-color:var(--green2)"><div class="kpi-label">Status Normal</div><div class="kpi-value" id="kNormal" style="color:var(--green)">—</div><span class="kpi-badge ok">Saudáveis</span></div>
+    <div class="kpi-card" style="--kpi-color:var(--amber)"><div class="kpi-label">Em Alerta</div><div class="kpi-value" id="kAlerta" style="color:var(--amber)">—</div><span class="kpi-badge warn">Atenção</span></div>
+    <div class="kpi-card" style="--kpi-color:var(--red)"><div class="kpi-label">Críticos</div><div class="kpi-value" id="kCritico" style="color:var(--red)">—</div><span class="kpi-badge err">Urgente</span></div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-row">
+    <div class="panel fade-in">
+      <div class="panel-header">
+        <div><div class="section-label">// Temperatura</div><div class="panel-title">Histórico do Rebanho</div></div>
+        <span class="kpi-badge ok">Ao vivo</span>
+      </div>
+      <div class="chart-box"><canvas id="tempChart"></canvas></div>
+    </div>
+    <div class="panel fade-in">
+      <div class="section-label">// Status</div>
+      <div class="panel-title" style="margin-bottom:12px">Distribuição</div>
+      <div class="doughnut-box"><canvas id="statusChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Tabela -->
+  <div class="panel fade-in">
+    <div class="panel-header">
+      <div><div class="section-label">// Rebanho</div><div class="panel-title">Todos os Animais</div></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost" onclick="loadAnimals()">↻ Atualizar</button>
+        <button class="btn btn-primary" id="btnNovo" style="display:none" onclick="openCreate()">+ Novo</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="animal-table">
+        <thead><tr><th>TAG</th><th>Nome</th><th>Raça</th><th>Temperatura</th><th>Peso</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="7" style="text-align:center;padding:1.5rem;color:var(--muted)">Carregando...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Links rápidos -->
+  <div class="panel fade-in" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <div><div class="section-label">// Navegação</div><div class="panel-title">Acesso rápido</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="monitoramento.html" class="btn btn-primary">📡 Monitoramento</a>
+      <a href="../../index.html"   class="btn btn-ghost">← Portfólio</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal Novo Animal -->
+<div class="modal-ov" id="mCreate">
+  <div class="modal">
+    <div class="modal-title">➕ Novo Animal</div>
+    <form id="createForm">
+      <div class="form-grid">
+        <div class="fg"><label class="fl">TAG *</label><input class="fi" id="nTag" placeholder="BOV-007"/></div>
+        <div class="fg"><label class="fl">Nome</label><input class="fi" id="nName" placeholder="Estrela"/></div>
+        <div class="fg"><label class="fl">Raça</label><input class="fi" id="nBreed" placeholder="Nelore"/></div>
+        <div class="fg"><label class="fl">Peso (kg)</label><input class="fi" type="number" id="nWeight" placeholder="420"/></div>
+        <div class="fg"><label class="fl">Temperatura</label><input class="fi" type="number" step="0.1" id="nTemp" placeholder="38.5"/></div>
+        <div class="fg"><label class="fl">Status</label><select class="fi" id="nStatus"><option value="normal">Normal</option><option value="alerta">Alerta</option><option value="critico">Crítico</option></select></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" onclick="closeM('mCreate')">Cancelar</button>
+        <button type="submit" class="btn btn-primary"><span>Cadastrar</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Editar -->
+<div class="modal-ov" id="mEdit">
+  <div class="modal">
+    <div class="modal-title">✏️ Editar Animal</div>
+    <form id="editForm">
+      <input type="hidden" id="eId"/>
+      <div class="form-grid">
+        <div class="fg"><label class="fl">TAG</label><input class="fi" id="eTag"/></div>
+        <div class="fg"><label class="fl">Nome</label><input class="fi" id="eName"/></div>
+        <div class="fg"><label class="fl">Raça</label><input class="fi" id="eBreed"/></div>
+        <div class="fg"><label class="fl">Peso (kg)</label><input class="fi" type="number" id="eWeight"/></div>
+        <div class="fg"><label class="fl">Temperatura</label><input class="fi" type="number" step="0.1" id="eTemp"/></div>
+        <div class="fg"><label class="fl">Status</label><select class="fi" id="eStatus"><option value="normal">Normal</option><option value="alerta">Alerta</option><option value="critico">Crítico</option></select></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" onclick="closeM('mEdit')">Cancelar</button>
+        <button type="submit" class="btn btn-primary"><span>Salvar</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  /* ── Auth ── */
+  const ag_u = JSON.parse(sessionStorage.getItem('ag_user')||'null');
+  if (!sessionStorage.getItem('ag_token')||!ag_u) { window.location.href='login.html'; }
+  document.getElementById('unm').textContent = ag_u?.name||ag_u?.email||'—';
+  document.getElementById('uav').textContent = (ag_u?.name||ag_u?.email||'?')[0].toUpperCase();
+  const isAdmin = ag_u?.role === 'admin';
+  if (isAdmin) { document.getElementById('roleBadge').style.display='inline'; document.getElementById('btnNovo').style.display='inline-flex'; }
+  function logout(){ sessionStorage.clear(); window.location.href='login.html'; }
+
+  /* ── Clock ── */
+  setInterval(()=>{ document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR'); },1000);
+
+  /* ── Animals data (localStorage) ── */
+  const DEFAULT_ANIMALS = [
+    {id:1,tag:'BOV-001',name:'Mimosa',breed:'Nelore',weight:420,temperature:38.5,status:'normal'},
+    {id:2,tag:'BOV-002',name:'Estrela',breed:'Gir',weight:385,temperature:39.1,status:'alerta'},
+    {id:3,tag:'BOV-003',name:'Pintada',breed:'Angus',weight:510,temperature:38.3,status:'normal'},
+    {id:4,tag:'BOV-004',name:'Rainha',breed:'Brahman',weight:460,temperature:38.7,status:'normal'},
+    {id:5,tag:'BOV-005',name:'Florzinha',breed:'Senepol',weight:340,temperature:39.8,status:'critico'},
+    {id:6,tag:'BOV-006',name:'Boneca',breed:'Nelore',weight:395,temperature:38.2,status:'normal'}
+  ];
+  function getAnimals(){ try{return JSON.parse(localStorage.getItem('ag_animals')||'null')||DEFAULT_ANIMALS;}catch{return DEFAULT_ANIMALS;} }
+  function saveAnimals(a){ localStorage.setItem('ag_animals',JSON.stringify(a)); }
+  function nextId(a){ return a.length ? Math.max(...a.map(x=>x.id))+1 : 1; }
+
+  let animals = [];
+
+  function loadAnimals(){
+    animals = getAnimals();
+    const total=animals.length, normal=animals.filter(a=>a.status==='normal').length, alerta=animals.filter(a=>a.status==='alerta').length, critico=animals.filter(a=>a.status==='critico').length;
+    document.getElementById('kTotal').textContent=total;
+    document.getElementById('kNormal').textContent=normal;
+    document.getElementById('kAlerta').textContent=alerta;
+    document.getElementById('kCritico').textContent=critico;
+    document.getElementById('bTotal').textContent=total+' total';
+    const alerts=alerta+critico;
+    const banner=document.getElementById('alertBanner');
+    if(alerts>0){document.getElementById('alertMsg').textContent=`${alerts} animal(is) precisam de atenção!`;banner.classList.add('show');}else{banner.classList.remove('show');}
+    renderTable(animals);
+    updateStatusChart(normal,alerta,critico);
+  }
+
+  function renderTable(list){
+    const tb=document.getElementById('tbody');
+    if(!list.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:1.5rem;color:var(--muted)">Nenhum animal.</td></tr>';return;}
+    tb.innerHTML=list.map(a=>{
+      const badge={normal:'<span class="status-badge ok"><span class="status-dot-sm" style="background:var(--green2);border-radius:50%;display:inline-block"></span>Normal</span>',alerta:'<span class="status-badge warn"><span class="status-dot-sm" style="background:var(--amber);border-radius:50%;display:inline-block"></span>Alerta</span>',critico:'<span class="status-badge err"><span class="status-dot-sm" style="background:var(--red);border-radius:50%;display:inline-block"></span>Crítico</span>'}[a.status]||'';
+      const tc=a.temperature>39.5?'color:var(--red)':a.temperature>39.0?'color:var(--amber)':'color:var(--green)';
+      const actions=isAdmin?`<div style="display:flex;gap:5px"><button class="btn btn-ghost" style="padding:3px 8px;font-size:9px" onclick="openEdit(${a.id})">✏️</button><button class="btn" style="background:var(--er-bg);border:1px solid var(--er-b);color:var(--red);padding:3px 8px;font-size:9px" onclick="del(${a.id},'${a.tag}')">🗑</button></div>`:'—';
+      return `<tr><td><span class="animal-tag">${a.tag}</span></td><td>${a.name||'—'}</td><td>${a.breed||'—'}</td><td><span style="${tc}">${a.temperature?a.temperature+' °C':'—'}</span></td><td>${a.weight?a.weight+' kg':'—'}</td><td>${badge}</td><td>${actions}</td></tr>`;
+    }).join('');
+  }
+
+  /* ── Charts ── */
+  let tempChart, statusChart;
+  const tempLabels=[], tempData=[];
+
+  function initTempChart(){
+    tempChart=new Chart(document.getElementById('tempChart'),{
+      type:'line',
+      data:{labels:tempLabels,datasets:[{label:'Temp. média (°C)',data:tempData,borderColor:'#4ade80',backgroundColor:'rgba(74,222,128,0.07)',borderWidth:2,tension:0.4,fill:true,pointRadius:3,pointBackgroundColor:'#4ade80'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#101c13',borderColor:'#283e2c',borderWidth:1,titleColor:'#e2ede0',bodyColor:'#6d9275'}},scales:{x:{grid:{color:'rgba(74,222,128,0.04)'},ticks:{color:'#3a5040',font:{family:'Space Mono',size:8},maxTicksLimit:8}},y:{grid:{color:'rgba(74,222,128,0.04)'},ticks:{color:'#3a5040',font:{family:'Space Mono',size:8}},min:37,max:41}}}
+    });
+  }
+
+  function pushTemp(){
+    if(!animals.length)return;
+    const avg=(animals.reduce((s,a)=>s+(a.temperature||38.5),0)/animals.length).toFixed(1);
+    const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    tempLabels.push(now);tempData.push(+avg);
+    if(tempLabels.length>15){tempLabels.shift();tempData.shift();}
+    tempChart?.update('none');
+  }
+
+  function updateStatusChart(n,al,cr){
+    if(statusChart)statusChart.destroy();
+    statusChart=new Chart(document.getElementById('statusChart'),{
+      type:'doughnut',
+      data:{labels:['Normal','Alerta','Crítico'],datasets:[{data:[n,al,cr],backgroundColor:['rgba(74,222,128,0.7)','rgba(251,191,36,0.7)','rgba(248,113,113,0.7)'],borderColor:['#4ade80','#fbbf24','#f87171'],borderWidth:1}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#6d9275',font:{family:'Space Mono',size:10},boxWidth:12,padding:14}},tooltip:{backgroundColor:'#101c13',borderColor:'#283e2c',borderWidth:1,titleColor:'#e2ede0',bodyColor:'#6d9275'}},cutout:'65%'}
+    });
+  }
+
+  /* ── CRUD ── */
+  function openCreate(){ document.getElementById('mCreate').classList.add('open'); }
+  function closeM(id){ document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('.modal-ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+  document.getElementById('createForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const tag=document.getElementById('nTag').value.trim();
+    if(!tag)return;
+    const a=getAnimals();
+    if(a.find(x=>x.tag===tag)){alert('TAG já existe!');return;}
+    a.push({id:nextId(a),tag,name:document.getElementById('nName').value,breed:document.getElementById('nBreed').value,weight:parseFloat(document.getElementById('nWeight').value)||null,temperature:parseFloat(document.getElementById('nTemp').value)||38.5,status:document.getElementById('nStatus').value});
+    saveAnimals(a);closeM('mCreate');e.target.reset();loadAnimals();
+  });
+
+  function openEdit(id){
+    const a=getAnimals().find(x=>x.id===id);if(!a)return;
+    document.getElementById('eId').value=a.id;document.getElementById('eTag').value=a.tag;
+    document.getElementById('eName').value=a.name||'';document.getElementById('eBreed').value=a.breed||'';
+    document.getElementById('eWeight').value=a.weight||'';document.getElementById('eTemp').value=a.temperature||'';
+    document.getElementById('eStatus').value=a.status;
+    document.getElementById('mEdit').classList.add('open');
+  }
+
+  document.getElementById('editForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const id=parseInt(document.getElementById('eId').value);
+    const a=getAnimals().map(x=>x.id!==id?x:{...x,tag:document.getElementById('eTag').value,name:document.getElementById('eName').value,breed:document.getElementById('eBreed').value,weight:parseFloat(document.getElementById('eWeight').value)||null,temperature:parseFloat(document.getElementById('eTemp').value)||38.5,status:document.getElementById('eStatus').value});
+    saveAnimals(a);closeM('mEdit');loadAnimals();
+  });
+
+  function del(id,tag){
+    if(!confirm(`Remover ${tag}?`))return;
+    saveAnimals(getAnimals().filter(x=>x.id!==id));loadAnimals();
+  }
+
+  /* ── Init ── */
+  initTempChart();loadAnimals();
+  setInterval(()=>{loadAnimals();pushTemp();},8000);
+  setTimeout(pushTemp,1000);
+</script>
+</body>
+</html>

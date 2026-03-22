@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content="Lucas Bittencourt de Oliveira Pina — 16 anos — Estudante de Informática no IFMS Nova Andradina. Suporte técnico, hardware e desenvolvimento web."/>
+  <title>Lucas Pina — Portfólio</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div class="bg-grid"></div>
+<div id="pt"></div>
+<div id="toast-wrap"></div>
+
+<!-- ── HEADER ── -->
+<header id="site-header">
+  <div class="hdr-inner">
+    <a href="index.html" class="logo"><div class="logo-mark">LP</div>Lucas Pina<span class="logo-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="index.html"    class="nav-link active">Início</a>
+      <a href="about.html"    class="nav-link">Sobre</a>
+      <a href="projects.html" class="nav-link">Projetos</a>
+      <a href="contact.html"  class="nav-link">Contato</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:0.8rem">
+      <div class="user-chip">
+        <div class="user-av" id="uAv">?</div>
+        <span class="user-nm" id="uNm">—</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+    <button class="menu-btn" id="menu-btn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="nav-mob" id="nav-mob">
+  <button class="nav-mob-close" id="nav-mob-close">✕</button>
+  <a href="index.html"    class="nav-link">Início</a>
+  <a href="about.html"    class="nav-link">Sobre</a>
+  <a href="projects.html" class="nav-link">Projetos</a>
+  <a href="contact.html"  class="nav-link">Contato</a>
+  <button onclick="logout()" style="margin-top:1rem;padding:0.7rem 2rem;background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.3);color:var(--red);border-radius:var(--r);font-family:var(--ff-m);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;cursor:pointer">Sair</button>
+</nav>
+
+<div class="pg-wrap">
+<main>
+
+  <!-- ══ HERO ══ -->
+  <div class="sec" style="padding-bottom:0">
+  <section id="hero">
+    <div>
+      <div class="hero-eyebrow"><div class="eyebrow-dot"></div>Disponível para estágio em TI</div>
+      <h1 class="hero-title">
+        Olá, sou<br>
+        <span class="name-shine">Lucas Pina</span><br>
+        <span class="hero-role" data-type="dev em formação|suporte técnico|maker & builder|estudante IFMS">dev em formação</span>
+      </h1>
+      <p class="hero-desc">
+        Tenho <strong>16 anos</strong>, moro em <strong>Nova Andradina — MS</strong> e estudo
+        <strong>Informática no IFMS</strong>. Faço manutenção de computadores, instalação de sistemas
+        e construo projetos com Arduino e desenvolvimento web.
+      </p>
+      <div class="hero-ctas">
+        <a href="projects.html" class="btn btn-primary btn-lg">Ver projetos →</a>
+        <a href="contact.html"  class="btn btn-outline  btn-lg">Fale comigo</a>
+      </div>
+      <div class="scroll-ind"><div class="scroll-ln"></div><span>Scroll para explorar</span></div>
+    </div>
+    <div class="hero-vis">
+      <div class="av-wrap">
+        <div class="av-ring-out"></div>
+        <div class="av-ring-in"></div>
+        <div class="av-frame"><div class="av-emoji">👨‍💻</div></div>
+        <div class="av-badge"><strong>16</strong>anos · IFMS</div>
+        <div class="av-dot av-d1"></div>
+        <div class="av-dot av-d2"></div>
+        <div class="av-dot av-d3"></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ SOBRE ══ -->
+  <section id="sobre">
+  <div class="sec">
+    <div class="sec-header reveal" style="margin-bottom:3rem">
+      <span class="lbl" style="display:block;margin-bottom:0.8rem">// Sobre mim</span>
+      <h2 style="font-size:clamp(2rem,3.5vw,2.8rem)">Quem sou eu</h2>
+    </div>
+    <div class="sobre-grid">
+      <div class="sobre-text reveal d1">
+        <p>Meu nome é <strong>Lucas Bittencourt de Oliveira Pina</strong>, tenho 16 anos e moro em <strong>Nova Andradina — MS</strong>. Estou cursando o <strong>Ensino Médio Integrado em Informática no IFMS</strong>, onde desenvolvo projetos práticos desde o primeiro semestre.</p>
+        <p>Meu interesse por tecnologia vai além da sala de aula — faço <strong>manutenção e reparo de computadores</strong>, instalação de sistemas Windows e Linux, troca de hardware (HD, memória, fonte) e tenho <strong>noções de eletrônica e soldagem</strong>.</p>
+        <p>Também desenvolvi responsabilidade e disciplina em atividades rurais, o que me ensinou organização, atenção aos detalhes e resolução de problemas — habilidades que aplico diretamente na área de TI.</p>
+        <a href="about.html" class="btn btn-outline" style="margin-top:1.5rem">Ver mais sobre mim →</a>
+      </div>
+      <div class="reveal d2">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num">16</div><div class="stat-label">Anos<br>de idade</div></div>
+          <div class="stat-box"><div class="stat-num" data-count="3" data-suffix="+">3+</div><div class="stat-label">Projetos<br>Realizados</div></div>
+          <div class="stat-box"><div class="stat-num" data-count="230" data-suffix="h">230h</div><div class="stat-label">Horas de<br>Certificações</div></div>
+          <div class="stat-box"><div class="stat-num">IFMS</div><div class="stat-label">Instituto<br>Federal MS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ HABILIDADES ══ -->
+  <section id="skills">
+  <div class="sec">
+    <div class="reveal" style="margin-bottom:3rem">
+      <span class="lbl" style="display:block;margin-bottom:0.8rem">// Habilidades técnicas</span>
+      <h2 style="font-size:clamp(2rem,3.5vw,2.8rem)">O que eu sei fazer</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <div class="sk-icon"></div><h4>Hardware & Suporte</h4>
+        <div class="sk-pills">
+          <span class="pill">Diagnóstico e Reparo</span>
+          <span class="pill">Troca de HD/SSD</span>
+          <span class="pill">Memória RAM</span>
+          <span class="pill">Fonte de alimentação</span>
+          <span class="pill">Cabos e conectores</span>
+        </div>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="sk-icon"></div><h4>Sistemas & Software</h4>
+        <div class="sk-pills">
+          <span class="pill">Windows</span>
+          <span class="pill">Linux</span>
+          <span class="pill">Instalação de SO</span>
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Python</span>
+        </div>
+      </div>
+      <div class="skill-card reveal d2">
+        <div class="sk-icon"></div><h4>Eletrônica & IoT</h4>
+        <div class="sk-pills">
+          <span class="pill">Arduino</span>
+          <span class="pill">Sensores DHT22</span>
+          <span class="pill">Eletrônica básica</span>
+          <span class="pill">Soldagem com estanho</span>
+          <span class="pill">Reparos simples</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sk-icon"></div><h4>Ferramentas Dev</h4>
+        <div class="sk-pills">
+          <span class="pill">Git & GitHub</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">Arduino IDE</span>
+          <span class="pill">Netlify</span>
+          <span class="pill">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="sk-icon"></div><h4>Pacote Office</h4>
+        <div class="sk-pills">
+          <span class="pill">Word</span>
+          <span class="pill">Excel</span>
+          <span class="pill">PowerPoint</span>
+          <span class="pill">Relatórios técnicos</span>
+        </div>
+      </div>
+      <div class="skill-card reveal d2">
+        <div class="sk-icon"></div><h4>Soft Skills</h4>
+        <div class="sk-pills">
+          <span class="pill">Autodidata</span>
+          <span class="pill">Responsabilidade</span>
+          <span class="pill">Organização</span>
+          <span class="pill">Resolução de problemas</span>
+          <span class="pill">Trabalho em equipe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ PROJETOS preview ══ -->
+  <section id="projetos">
+  <div class="sec">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem">
+      <div><span class="lbl" style="display:block;margin-bottom:0.8rem">// Projetos</span><h2 style="font-size:clamp(2rem,3.5vw,2.8rem)">O que eu construí</h2></div>
+      <a href="projects.html" class="btn btn-ghost">Ver todos →</a>
+    </div>
+    <div class="projects-grid" data-projects="preview"></div>
+  </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ FORMAÇÃO ══ -->
+  <section id="formacao">
+  <div class="sec">
+    <div class="reveal" style="margin-bottom:3rem">
+      <span class="lbl" style="display:block;margin-bottom:0.8rem">// Formação & Certificações</span>
+      <h2 style="font-size:clamp(2rem,3.5vw,2.8rem)">Trajetória</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">2024 — Atual</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div><div class="tl-title">IFMS — Ensino Médio Integrado em Informática</div><div class="tl-desc">Cursando o técnico em informática no Instituto Federal de Mato Grosso do Sul — Campus Nova Andradina. Desenvolvimento de projetos práticos em lógica, hardware, redes e desenvolvimento de software.</div></div>
+      </div>
+      <div class="tl-item reveal d1">
+        <div class="tl-date">2025 · 30h</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div><div class="tl-title">FeciNOVA 2025 — Feira de Ciência e Tecnologia</div><div class="tl-desc">Apresentação do projeto "Gerenciamento de Processos" com maquete interativa. 90% de engajamento e 88% de retenção de conteúdo. Certificado de 30 horas.</div></div>
+      </div>
+      <div class="tl-item reveal d2">
+        <div class="tl-date">2024 · 160h</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div><div class="tl-title">Operador de Computador — IFMS</div><div class="tl-desc">Curso completo de operação de computadores com 160 horas. Hardware, software, sistemas operacionais e pacote Office.</div></div>
+      </div>
+      <div class="tl-item reveal d3">
+        <div class="tl-date">2023 · 32h</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div><div class="tl-title">Informática Básica — SENAR</div><div class="tl-desc">Capacitação em Pacote Office (Word, Excel, PowerPoint) com foco em aplicações no contexto agropecuário. 32 horas.</div></div>
+      </div>
+      <div class="tl-item reveal d4">
+        <div class="tl-date">2024 · 8h</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div><div class="tl-title">Introdução à Segurança da Informação</div><div class="tl-desc">Fundamentos de segurança digital, proteção de dados e boas práticas em ambientes computacionais.</div></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ CTA ══ -->
+  <div class="sec sec-sm" style="text-align:center">
+    <div class="reveal">
+      <span class="lbl">// Objetivo profissional</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,3rem);margin:1rem auto 1.5rem;max-width:560px">
+        Buscando <span style="color:var(--accent);font-style:italic">estágio em TI</span><br>com foco em suporte técnico
+      </h2>
+      <p style="color:var(--muted);max-width:440px;margin:0 auto 2.5rem;font-size:0.98rem;line-height:1.8">
+        Disponível para estágio em suporte técnico, manutenção de computadores e desenvolvimento. Nova Andradina — MS.
+      </p>
+      <a href="contact.html" class="btn btn-primary btn-lg">Entrar em contato →</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-copy">© 2025 <span>Lucas Bittencourt de Oliveira Pina</span> — Nova Andradina, MS ☕</div>
+    <div class="ft-links">
+      <a href="https://github.com/lucaspina020-bot"              target="_blank" class="ft-link">GitHub</a>
+      <a href="https://wa.me/5567996583158"                      target="_blank" class="ft-link">WhatsApp</a>
+      <a href="https://aesthetic-kelpie-d5ef0d.netlify.app/"     target="_blank" class="ft-link">Netlify</a>
+      <a href="mailto:lucaspina020@gmail.com"                               class="ft-link">E-mail</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+<!-- PDF Modal -->
+<div class="modal-ov" id="pdf-modal">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <div class="modal-hd-title" id="modal-title">Documento</div>
+      <div class="modal-hd-acts">
+        <a href="#" id="modal-dl" download class="btn btn-ghost btn-sm"><span class="lbl">⬇ Baixar</span></a>
+        <button class="modal-close" onclick="closePDF()">✕ Fechar</button>
+      </div>
+    </div>
+    <iframe id="modal-iframe" src="" title="PDF"></iframe>
+  </div>
+</div>
+
+<script>
+  // Auth guard
+  const _u = JSON.parse(sessionStorage.getItem('lp_user')||'null');
+  if (!sessionStorage.getItem('lp_token')||!_u) window.location.href='login.html';
+  else {
+    document.getElementById('uNm').textContent = _u.name||_u.email;
+    document.getElementById('uAv').textContent = (_u.name||_u.email)[0].toUpperCase();
+  }
+  function logout() { sessionStorage.clear(); window.location.href='login.html'; }
+</script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

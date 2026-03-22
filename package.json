@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-lucas-pina",
+  "version": "1.0.0",
+  "description": "Portfólio pessoal estático — Lucas Bittencourt de Oliveira Pina · IFMS Nova Andradina",
+  "private": true,
+  "scripts": {
+    "dev":   "npx serve . --listen 3000",
+    "start": "npx serve . --listen 3000"
+  },
+  "devDependencies": { "serve": "^14.2.3" },
+  "author": "Lucas Bittencourt de Oliveira Pina"
+}

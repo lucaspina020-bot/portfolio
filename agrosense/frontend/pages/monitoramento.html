@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AgroSense — Monitoramento</title>
+  <link rel="stylesheet" href="../css/agrosense.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    .sensor-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+    .user-chip{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--border);border-radius:100px;padding:3px 10px 3px 4px}
+    .uav{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2a5c35,var(--green2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.68rem;color:#001a06}
+    .btn-logout{font-family:'Space Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:var(--red);padding:4px 10px;border-radius:6px;cursor:pointer;transition:all 0.2s}
+    .btn-logout:hover{background:rgba(248,113,113,0.2)}
+    #map{height:280px;border-radius:10px;overflow:hidden}
+    .main-grid2{display:grid;grid-template-columns:1fr 300px;gap:12px}
+    @media(max-width:900px){.sensor-row{grid-template-columns:1fr 1fr}.main-grid2{grid-template-columns:1fr}}
+    @media(max-width:500px){.sensor-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand-area">
+      <div class="brand-logo">🐄</div>
+      <div><div class="brand-title">AgroSense</div><div class="brand-sub">Monitoramento</div></div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-pill"><span class="sdot" id="sdot"></span><span id="stx">Offline</span></div>
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)" id="clock">--:--:--</div>
+      <div class="user-chip"><div class="uav" id="uav">?</div><span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted)" id="unm">—</span></div>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+  </div>
+
+  <a href="dashboard.html" class="back-link">← Dashboard</a>
+
+  <!-- KPIs de sensores -->
+  <div class="sensor-row">
+    <div class="kpi-card" style="--kpi-color:var(--blue)">
+      <div class="kpi-label">💧 Consumo Água</div>
+      <div class="kpi-value"><span id="kAgua">—</span><span class="kpi-unit">L</span></div>
+      <span class="kpi-badge ok" id="bAgua">—</span>
+      <div class="mini-chart"><canvas id="mAgua"></canvas></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:var(--red)">
+      <div class="kpi-label">🌡 Temp. Água</div>
+      <div class="kpi-value"><span id="kTAgua">—</span><span class="kpi-unit">°C</span></div>
+      <span class="kpi-badge ok" id="bTAgua">—</span>
+      <div class="mini-chart"><canvas id="mTAgua"></canvas></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:var(--amber)">
+      <div class="kpi-label">☀ Temp. Ar</div>
+      <div class="kpi-value"><span id="kTAr">—</span><span class="kpi-unit">°C</span></div>
+      <span class="kpi-badge ok" id="bTAr">—</span>
+      <div class="mini-chart"><canvas id="mTAr"></canvas></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:var(--green)">
+      <div class="kpi-label">💦 Umidade</div>
+      <div class="kpi-value"><span id="kUmid">—</span><span class="kpi-unit">%</span></div>
+      <span class="kpi-badge ok" id="bUmid">—</span>
+      <div class="mini-chart"><canvas id="mUmid"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Grid principal -->
+  <div class="main-grid2">
+    <div>
+      <!-- Gráfico histórico -->
+      <div class="panel fade-in" style="margin-bottom:12px">
+        <div class="panel-header">
+          <div><div class="section-label">// Histórico</div><div class="panel-title">Leituras dos Sensores</div></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-ghost" id="btnT" onclick="switchChart('temp')">Temperatura</button>
+            <button class="btn btn-ghost" id="btnA" onclick="switchChart('agua')">Água/Umidade</button>
+          </div>
+        </div>
+        <div style="position:relative;height:200px"><canvas id="mainChart"></canvas></div>
+      </div>
+
+      <!-- Entrada manual -->
+      <div class="panel fade-in" style="margin-bottom:12px">
+        <div class="panel-header">
+          <div><div class="section-label">// Arduino</div><div class="panel-title">Inserir Leitura Manual</div></div>
+          <button class="btn btn-primary" onclick="registerReading()">Registrar</button>
+        </div>
+        <div class="input-grid">
+          <div class="input-group"><label>Água (L)</label><input id="iAgua" type="number" step="0.1" placeholder="45.0"/></div>
+          <div class="input-group"><label>Temp. Água (°C)</label><input id="iTAgua" type="number" step="0.1" placeholder="22.5"/></div>
+          <div class="input-group"><label>Temp. Ar (°C)</label><input id="iTAr" type="number" step="0.1" placeholder="26.0"/></div>
+          <div class="input-group"><label>Umidade (%)</label><input id="iUmid" type="number" step="0.1" placeholder="55"/></div>
+        </div>
+      </div>
+
+      <!-- Sketch Arduino -->
+      <div class="panel fade-in">
+        <div class="panel-header">
+          <div><div class="section-label">// Código</div><div class="panel-title">Sketch Arduino</div></div>
+          <button class="btn btn-ghost" onclick="copyCode()">📋 Copiar</button>
+        </div>
+        <div class="code-block" id="codeBlock">
+<pre><span class="cmt">// AgroSense — Sketch Arduino</span>
+<span class="kw">#include</span> <span class="str">&lt;DHT.h&gt;</span>
+<span class="kw">#define</span> <span class="fn">DHT_PIN</span> <span class="num">2</span>
+<span class="kw">#define</span> <span class="fn">AGUA_PIN</span> <span class="num">A0</span>
+<span class="kw">#define</span> <span class="fn">FLOW_PIN</span> <span class="num">3</span>
+
+DHT dht(<span class="fn">DHT_PIN</span>, DHT22);
+<span class="kw">volatile int</span> pulseCount = <span class="num">0</span>;
+<span class="kw">float</span> totalLitros = <span class="num">0</span>;
+
+<span class="kw">void</span> <span class="fn">countPulse</span>() { pulseCount++; }
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">Serial.begin</span>(<span class="num">9600</span>);
+  dht.<span class="fn">begin</span>();
+  <span class="fn">attachInterrupt</span>(<span class="fn">digitalPinToInterrupt</span>(<span class="fn">FLOW_PIN</span>), countPulse, RISING);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">float</span> umidade = dht.<span class="fn">readHumidity</span>();
+  <span class="kw">float</span> tempAr  = dht.<span class="fn">readTemperature</span>();
+  <span class="kw">float</span> raw     = <span class="fn">analogRead</span>(<span class="fn">AGUA_PIN</span>);
+  <span class="kw">float</span> tAgua   = (raw * <span class="num">5.0</span> / <span class="num">1023.0</span>) * <span class="num">100.0</span>;
+  totalLitros  += (pulseCount / <span class="num">7.5</span>);
+  pulseCount    = <span class="num">0</span>;
+  <span class="fn">Serial.print</span>(<span class="str">"AGUA:"</span>);   <span class="fn">Serial.print</span>(totalLitros, <span class="num">1</span>);
+  <span class="fn">Serial.print</span>(<span class="str">"|TAGUA:"</span>); <span class="fn">Serial.print</span>(tAgua, <span class="num">1</span>);
+  <span class="fn">Serial.print</span>(<span class="str">"|TAR:"</span>);   <span class="fn">Serial.print</span>(tempAr, <span class="num">1</span>);
+  <span class="fn">Serial.print</span>(<span class="str">"|UMID:"</span>);  <span class="fn">Serial.println</span>(umidade, <span class="num">1</span>);
+  <span class="fn">delay</span>(<span class="num">3000</span>);
+}</pre>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:8px">Componentes: <strong style="color:var(--text)">Arduino Uno</strong> + <strong style="color:var(--text)">DHT22</strong> + <strong style="color:var(--text)">LM35</strong> + <strong style="color:var(--text)">YF-S201</strong></p>
+      </div>
+    </div>
+
+    <!-- Coluna direita -->
+    <div>
+      <!-- Mapa -->
+      <div class="panel fade-in" style="margin-bottom:12px">
+        <div class="section-label">// GPS</div>
+        <div class="panel-title" style="margin-bottom:4px">Posição do Rebanho</div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px">Fazenda IFMS — Nova Andradina</p>
+        <div id="map"></div>
+      </div>
+
+      <!-- Log -->
+      <div class="panel fade-in">
+        <div class="panel-header">
+          <div><div class="section-label">// Log</div><div class="panel-title">Eventos</div></div>
+          <button class="btn btn-ghost" onclick="clearLog()">🗑</button>
+        </div>
+        <div class="log-area" id="logArea">
+          <div class="log-entry"><span class="ts">--:--:-- </span><span class="ok">Sistema iniciado...</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /* Auth */
+  const ag_u=JSON.parse(sessionStorage.getItem('ag_user')||'null');
+  if(!sessionStorage.getItem('ag_token')||!ag_u){window.location.href='login.html';}
+  document.getElementById('unm').textContent=ag_u?.name||ag_u?.email||'—';
+  document.getElementById('uav').textContent=(ag_u?.name||ag_u?.email||'?')[0].toUpperCase();
+  function logout(){sessionStorage.clear();window.location.href='login.html';}
+
+  setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR');},1000);
+
+  function ts(){return new Date().toLocaleTimeString('pt-BR');}
+  function addLog(m,t='ok'){const la=document.getElementById('logArea');const el=document.createElement('div');el.className='log-entry';el.innerHTML=`<span class="ts">${ts()} </span><span class="${t}">${m}</span>`;la.appendChild(el);la.scrollTop=la.scrollHeight;}
+  function clearLog(){document.getElementById('logArea').innerHTML='';}
+
+  /* ── Sensor state ── */
+  const hist={labels:[],agua:[],tAgua:[],tAr:[],umid:[]};
+  const mini={agua:[45],tAgua:[22.5],tAr:[26],umid:[55]};
+  let totalAgua=0, chartMode='temp';
+
+  function badgeSt(v,ok,warn){return v<=ok?{c:'ok',l:'Normal'}:v<=warn?{c:'warn',l:'Alerta'}:{c:'err',l:'Crítico'};}
+
+  function updatePanel(agua,tAgua,tAr,umid){
+    totalAgua+=agua;
+    document.getElementById('kAgua').textContent=totalAgua.toFixed(1);
+    document.getElementById('kTAgua').textContent=tAgua.toFixed(1);
+    document.getElementById('kTAr').textContent=tAr.toFixed(1);
+    document.getElementById('kUmid').textContent=umid.toFixed(1);
+    const s1=badgeSt(tAgua,25,30),s2=badgeSt(tAr,30,35),s3=badgeSt(umid>80?90:100-umid,40,65);
+    ['Agua','TAgua','TAr','Umid'].forEach((k,i)=>{const el=document.getElementById('b'+k);const st=[badgeSt(totalAgua,200,400),s1,s2,s3][i];el.className='kpi-badge '+st.c;el.textContent=st.l;});
+    const now=ts();
+    hist.labels.push(now);hist.agua.push(totalAgua);hist.tAgua.push(tAgua);hist.tAr.push(tAr);hist.umid.push(umid);
+    if(hist.labels.length>20){['labels','agua','tAgua','tAr','umid'].forEach(k=>hist[k].shift());}
+    ['agua','tAgua','tAr','umid'].forEach(k=>{mini[k].push({agua,tAgua,tAr,umid}[k]);if(mini[k].length>10)mini[k].shift();});
+    updateMinis();updateMainChart();simulateGPS();
+    if(tAr>33)addLog(`⚠ Temp. ar alta: ${tAr.toFixed(1)}°C`,'warn');
+    else addLog(`Leitura: Água ${totalAgua.toFixed(1)}L | Ar ${tAr.toFixed(1)}°C | Umid ${umid.toFixed(1)}%`,'ok');
+    document.getElementById('sdot').className='sdot live';document.getElementById('stx').textContent='Ao vivo';
+  }
+
+  /* ── Charts ── */
+  let mainChart;
+  function initMainChart(){
+    mainChart=new Chart(document.getElementById('mainChart'),{
+      type:'line',
+      data:{labels:hist.labels,datasets:[
+        {label:'Temp. Ar (°C)',data:hist.tAr,borderColor:'#fbbf24',backgroundColor:'rgba(251,191,36,0.07)',borderWidth:2,tension:0.4,fill:true,pointRadius:2},
+        {label:'Temp. Água (°C)',data:hist.tAgua,borderColor:'#f87171',backgroundColor:'rgba(248,113,113,0.06)',borderWidth:2,tension:0.4,fill:true,pointRadius:2}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:200},interaction:{intersect:false,mode:'index'},
+        plugins:{legend:{labels:{color:'#6d9275',font:{family:'Space Mono',size:9},boxWidth:10}},tooltip:{backgroundColor:'#101c13',borderColor:'#283e2c',borderWidth:1,titleColor:'#e2ede0',bodyColor:'#6d9275'}},
+        scales:{x:{grid:{color:'rgba(74,222,128,0.03)'},ticks:{color:'#3a5040',font:{family:'Space Mono',size:8},maxTicksLimit:8}},y:{grid:{color:'rgba(74,222,128,0.03)'},ticks:{color:'#3a5040',font:{family:'Space Mono',size:8}}}}}
+    });
+  }
+  function updateMainChart(){
+    if(!mainChart)return;
+    if(chartMode==='temp'){mainChart.data.labels=hist.labels;mainChart.data.datasets[0]={label:'Temp. Ar (°C)',data:hist.tAr,borderColor:'#fbbf24',backgroundColor:'rgba(251,191,36,0.07)',borderWidth:2,tension:0.4,fill:true,pointRadius:2};mainChart.data.datasets[1]={label:'Temp. Água (°C)',data:hist.tAgua,borderColor:'#f87171',backgroundColor:'rgba(248,113,113,0.06)',borderWidth:2,tension:0.4,fill:true,pointRadius:2};}
+    else{mainChart.data.labels=hist.labels;mainChart.data.datasets[0]={label:'Água (L)',data:hist.agua,borderColor:'#60a5fa',backgroundColor:'rgba(96,165,250,0.07)',borderWidth:2,tension:0.4,fill:true,pointRadius:2};mainChart.data.datasets[1]={label:'Umidade (%)',data:hist.umid,borderColor:'#4ade80',backgroundColor:'rgba(74,222,128,0.07)',borderWidth:2,tension:0.4,fill:true,pointRadius:2};}
+    mainChart.update('none');
+  }
+  function switchChart(m){
+    chartMode=m;
+    document.getElementById('btnT').style.borderColor=m==='temp'?'var(--green)':'var(--border2)';
+    document.getElementById('btnT').style.color=m==='temp'?'var(--green)':'var(--muted)';
+    document.getElementById('btnA').style.borderColor=m==='agua'?'var(--green)':'var(--border2)';
+    document.getElementById('btnA').style.color=m==='agua'?'var(--green)':'var(--muted)';
+    updateMainChart();
+  }
+
+  /* Mini sparklines */
+  const mCharts={};
+  function initMini(id,color){
+    const ctx=document.getElementById(id);if(!ctx)return;
+    mCharts[id]=new Chart(ctx,{type:'line',data:{labels:[0],datasets:[{data:[0],borderColor:color,backgroundColor:color.replace(')',',0.1)').replace('rgb','rgba'),borderWidth:1.5,pointRadius:0,tension:0.4,fill:true}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
+  }
+  function updateMinis(){
+    [['mAgua',mini.agua,'rgb(96,165,250)'],['mTAgua',mini.tAgua,'rgb(248,113,113)'],['mTAr',mini.tAr,'rgb(251,191,36)'],['mUmid',mini.umid,'rgb(74,222,128)']].forEach(([id,data,c])=>{const ch=mCharts[id];if(!ch)return;ch.data.labels=data.map((_,i)=>i);ch.data.datasets[0].data=data;ch.update('none');});
+  }
+
+  /* ── Mapa Leaflet ── */
+  let leafMap, markers=[];
+  function initMap(){
+    leafMap=L.map('map',{center:[-21.8937,-53.3395],zoom:15,zoomControl:true,attributionControl:false});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(leafMap);
+    const animals=JSON.parse(localStorage.getItem('ag_animals')||'null')||[{tag:'BOV-001',name:'Mimosa',lat:-21.8937,lng:-53.3395,status:'normal'},{tag:'BOV-002',name:'Estrela',lat:-21.8942,lng:-53.3388,status:'alerta'},{tag:'BOV-003',name:'Pintada',lat:-21.8930,lng:-53.3401,status:'normal'}];
+    animals.forEach(a=>{
+      if(!a.lat)return;
+      const c={normal:'#4ade80',alerta:'#fbbf24',critico:'#f87171'}[a.status]||'#4ade80';
+      const ic=L.divIcon({html:`<div style="width:12px;height:12px;border-radius:50%;background:${c};box-shadow:0 0 8px ${c};border:2px solid rgba(255,255,255,0.3)"></div>`,className:'',iconSize:[12,12],iconAnchor:[6,6]});
+      const m=L.marker([a.lat,a.lng],{icon:ic}).bindPopup(`<div style="font-family:monospace;font-size:12px"><strong style="color:#4ade80">${a.tag}</strong><br>${a.name||'—'}<br><span style="color:#fbbf24">${a.status}</span></div>`).addTo(leafMap);
+      markers.push(m);
+    });
+    try{leafMap.fitBounds(L.featureGroup(markers).getBounds().pad(0.3));}catch(e){}
+  }
+  function simulateGPS(){markers.forEach(m=>{const p=m.getLatLng();m.setLatLng([p.lat+(Math.random()-.5)/5000,p.lng+(Math.random()-.5)/5000]);});}
+
+  function registerReading(){
+    const a=parseFloat(document.getElementById('iAgua').value)||0;
+    const ta=parseFloat(document.getElementById('iTAgua').value)||22.5;
+    const tar=parseFloat(document.getElementById('iTAr').value)||26;
+    const u=parseFloat(document.getElementById('iUmid').value)||55;
+    updatePanel(a,ta,tar,u);
+  }
+
+  function copyCode(){navigator.clipboard?.writeText(document.getElementById('codeBlock').innerText).then(()=>addLog('Código copiado!','ok'));}
+
+  /* Simulação automática */
+  function autoSim(){
+    updatePanel(+(Math.random()*3+1).toFixed(1),+(Math.random()*8+20).toFixed(1),+(Math.random()*10+24).toFixed(1),+(Math.random()*30+45).toFixed(1));
+  }
+
+  /* Init */
+  initMainChart();
+  ['mAgua','mTAgua','mTAr','mUmid'].forEach((id,i)=>initMini(id,['rgb(96,165,250)','rgb(248,113,113)','rgb(251,191,36)','rgb(74,222,128)'][i]));
+  initMap();
+  updatePanel(45.0,22.5,26.0,55.0);
+  setTimeout(()=>setInterval(autoSim,3500),1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contato — Lucas Pina</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div class="bg-grid"></div>
+<div id="pt"></div>
+
+<header id="site-header">
+  <div class="hdr-inner">
+    <a href="index.html" class="logo"><div class="logo-mark">LP</div>Lucas Pina<span class="logo-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="index.html"    class="nav-link">Início</a>
+      <a href="about.html"    class="nav-link">Sobre</a>
+      <a href="projects.html" class="nav-link">Projetos</a>
+      <a href="contact.html"  class="nav-link active">Contato</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:0.8rem">
+      <span id="uNm" style="font-family:var(--ff-m);font-size:0.6rem;color:var(--muted)">—</span>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+    <button class="menu-btn" id="menu-btn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="nav-mob" id="nav-mob">
+  <button class="nav-mob-close" id="nav-mob-close">✕</button>
+  <a href="index.html"    class="nav-link">Início</a>
+  <a href="about.html"    class="nav-link">Sobre</a>
+  <a href="projects.html" class="nav-link">Projetos</a>
+  <a href="contact.html"  class="nav-link">Contato</a>
+</nav>
+
+<div class="pg-wrap">
+<main>
+  <div class="sec">
+
+    <!-- Hero contato -->
+    <div class="contact-hero reveal">
+      <span class="lbl">// Contato</span>
+      <h1>Vamos <em>conversar</em></h1>
+      <p style="color:var(--muted);font-size:1rem;max-width:480px;margin-top:1rem;line-height:1.8">
+        Estou disponível para estágios em TI, suporte técnico, projetos e troca de conhecimento. Me chame!
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- Links diretos -->
+      <div class="reveal">
+        <div class="lbl" style="display:block;margin-bottom:1.2rem">// Canais de contato</div>
+        <div class="ci-list">
+          <a href="mailto:lucaspina020@gmail.com" class="ci-item">
+            <div class="ci-icon">✉️</div>
+            <div><div class="ci-label">E-mail pessoal</div><div class="ci-val">lucaspina020@gmail.com</div></div>
+          </a>
+          <a href="mailto:lucas.pina2@estudante.ifms.edu.br" class="ci-item">
+            <div class="ci-icon">🎓</div>
+            <div><div class="ci-label">E-mail institucional (IFMS)</div><div class="ci-val">lucas.pina2@estudante.ifms.edu.br</div></div>
+          </a>
+          <a href="https://wa.me/5567996583158" target="_blank" class="ci-item">
+            <div class="ci-icon">📱</div>
+            <div><div class="ci-label">WhatsApp / Telefone</div><div class="ci-val">(67) 99658-3158</div></div>
+          </a>
+          <a href="https://github.com/lucaspina020-bot" target="_blank" class="ci-item">
+            <div class="ci-icon">⚙️</div>
+            <div><div class="ci-label">GitHub</div><div class="ci-val">github.com/lucaspina020-bot</div></div>
+          </a>
+          <a href="https://aesthetic-kelpie-d5ef0d.netlify.app/" target="_blank" class="ci-item">
+            <div class="ci-icon">🌐</div>
+            <div><div class="ci-label">Portfólio online (Netlify)</div><div class="ci-val">aesthetic-kelpie-d5ef0d.netlify.app</div></div>
+          </a>
+        </div>
+
+        <!-- Info card -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.7rem;margin-top:1.4rem">
+          <div class="lbl" style="display:block;margin-bottom:1.1rem">// Disponibilidade</div>
+          <div style="display:flex;flex-direction:column;gap:0.85rem">
+            <div style="display:flex;align-items:center;gap:0.75rem"><div style="width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);animation:pulse-dot 2s infinite;flex-shrink:0"></div><span style="font-size:0.88rem">Estágio em Tecnologia da Informação</span></div>
+            <div style="display:flex;align-items:center;gap:0.75rem"><div style="width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);animation:pulse-dot 2s .3s infinite;flex-shrink:0"></div><span style="font-size:0.88rem">Suporte técnico e manutenção</span></div>
+            <div style="display:flex;align-items:center;gap:0.75rem"><div style="width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);animation:pulse-dot 2s .6s infinite;flex-shrink:0"></div><span style="font-size:0.88rem">Projetos e colaborações</span></div>
+          </div>
+          <div style="margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--border)">
+            <div class="lbl" style="margin-bottom:0.5rem;color:var(--muted);display:block">// Localização</div>
+            <p style="font-size:0.87rem;color:var(--muted);line-height:1.8">📍 Nova Andradina — MS, Brasil<br>🎓 IFMS · Informática — Ensino Médio Integrado<br>👤 16 anos</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <div class="reveal d2">
+        <div class="lbl" style="display:block;margin-bottom:1.2rem">// Enviar mensagem</div>
+        <p id="fStatus" style="display:none;padding:0.8rem 1rem;border-radius:var(--r);font-size:0.82rem;font-family:var(--ff-m);margin-bottom:1rem"></p>
+        <form class="contact-form" id="cForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="cName">Seu nome</label>
+            <input type="text" id="cName" class="form-input" placeholder="Como devo te chamar?" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cEmail">E-mail</label>
+            <input type="email" id="cEmail" class="form-input" placeholder="seuemail@exemplo.com" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cSubject">Assunto</label>
+            <input type="text" id="cSubject" class="form-input" placeholder="Ex: Proposta de estágio, projeto..."/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cMsg">Mensagem</label>
+            <textarea id="cMsg" class="form-textarea" placeholder="Descreva sua proposta, dúvida ou ideia..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="sbtn" style="width:100%">
+            <span class="lbl">Enviar via WhatsApp →</span>
+            <div class="sp"></div>
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- CTA WhatsApp -->
+    <div style="margin-top:5rem;text-align:center;padding-top:4rem;border-top:1px solid var(--border)" class="reveal">
+      <span class="lbl">// Prefere ir direto?</span>
+      <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin:1rem auto 2rem">
+        Me chame no <span style="color:var(--green)">WhatsApp</span>
+      </h2>
+      <a href="https://wa.me/5567996583158" target="_blank" class="btn btn-green btn-lg">📱 Abrir WhatsApp →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-copy">© 2025 <span>Lucas Bittencourt de Oliveira Pina</span></div>
+    <div class="ft-links">
+      <a href="https://github.com/lucaspina020-bot" target="_blank" class="ft-link">GitHub</a>
+      <a href="https://wa.me/5567996583158"         target="_blank" class="ft-link">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+  const _u = JSON.parse(sessionStorage.getItem('lp_user')||'null');
+  if (!sessionStorage.getItem('lp_token')||!_u) window.location.href='login.html';
+  else document.getElementById('uNm').textContent = _u.name||_u.email;
+  function logout() { sessionStorage.clear(); window.location.href='login.html'; }
+
+  document.getElementById('cForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nm=document.getElementById('cName').value.trim(), em=document.getElementById('cEmail').value.trim();
+    const sb=document.getElementById('cSubject').value.trim(), mg=document.getElementById('cMsg').value.trim();
+    const btn=document.getElementById('sbtn'), st=document.getElementById('fStatus');
+    if (!nm||!em||!mg) {
+      st.style.cssText='display:block;background:rgba(255,77,109,0.08);border:1px solid rgba(255,77,109,0.3);color:var(--red)';
+      st.textContent='⚠ Preencha nome, e-mail e mensagem.'; return;
+    }
+    btn.disabled=true; btn.classList.add('loading');
+    const txt = encodeURIComponent(`Olá Lucas!\n\nNome: ${nm}\nE-mail: ${em}${sb?'\nAssunto: '+sb:''}\n\n${mg}`);
+    setTimeout(() => {
+      window.open(`https://wa.me/5567996583158?text=${txt}`,'_blank');
+      st.style.cssText='display:block;background:rgba(0,229,180,0.08);border:1px solid rgba(0,229,180,0.25);color:var(--green)';
+      st.textContent='✅ Redirecionando para o WhatsApp...';
+      btn.disabled=false; btn.classList.remove('loading'); this.reset();
+    }, 600);
+  });
+</script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

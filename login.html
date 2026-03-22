@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Entrar — Lucas Pina · Portfólio</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div class="bg-grid"></div>
+<div id="pt"></div>
+
+<!-- Overlay de sucesso -->
+<div class="sov" id="sov">
+  <div class="sov-icon">✓</div>
+  <div class="sov-title">Acesso liberado!</div>
+  <div class="sov-sub">Redirecionando para o portfólio...</div>
+</div>
+
+<div class="login-shell">
+  <div class="login-card">
+
+    <!-- Brand -->
+    <div class="login-brand">
+      <div class="login-brand-icon">LP</div>
+      <div>
+        <div class="login-brand-name">Lucas Pina<span style="color:var(--green)">.</span></div>
+        <div style="font-family:var(--ff-m);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)">Portfólio · IFMS Nova Andradina</div>
+      </div>
+    </div>
+
+    <!-- Abas -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabL" onclick="sw('login')">Entrar</button>
+      <button class="tab-btn"        id="tabR" onclick="sw('reg')">Cadastrar</button>
+    </div>
+
+    <!-- ── Login ── -->
+    <div class="form-panel active" id="pLogin">
+      <div class="login-title">Bem-vindo de volta</div>
+      <div class="login-sub">Entre com suas credenciais para acessar o portfólio.</div>
+      <div class="alert-box alert-err" id="la"><span>⚠</span><span id="lam"></span></div>
+      <form id="lf" novalidate>
+        <div class="fg"><label class="fl" for="le">E-mail</label><input class="fi" type="email" id="le" placeholder="seuemail@exemplo.com" autocomplete="email"/></div>
+        <div class="fg"><label class="fl" for="lp">Senha</label><input class="fi" type="password" id="lp" placeholder="••••••••" autocomplete="current-password"/></div>
+        <button type="submit" class="sbtn" id="lb"><span class="sl">Entrar →</span><div class="sp2"></div></button>
+      </form>
+      <div class="hint-box">
+        <strong>Demo:</strong> lucaspina020@gmail.com<br>
+        <strong>Senha:</strong> Lucas@2025
+      </div>
+    </div>
+
+    <!-- ── Cadastro ── -->
+    <div class="form-panel" id="pReg">
+      <div class="login-title">Criar conta</div>
+      <div class="login-sub">Preencha os dados para se cadastrar.</div>
+      <div class="alert-box alert-err" id="ra"><span>⚠</span><span id="ram"></span></div>
+      <div class="alert-box alert-ok"  id="ro"><span>✓</span><span>Conta criada! Redirecionando...</span></div>
+      <form id="rf" novalidate>
+        <div class="fg"><label class="fl" for="rn">Nome completo</label><input class="fi" type="text" id="rn" placeholder="Seu nome" autocomplete="name"/></div>
+        <div class="fg"><label class="fl" for="re">E-mail</label><input class="fi" type="email" id="re" placeholder="seuemail@exemplo.com" autocomplete="email"/></div>
+        <div class="fg">
+          <label class="fl" for="rp">Senha</label>
+          <input class="fi" type="password" id="rp" placeholder="Mínimo 8 caracteres" autocomplete="new-password" oninput="checkR(this.value)"/>
+          <div class="pass-rules">
+            <div class="rule" id="r1"><span class="ri"></span> Mínimo 8 caracteres</div>
+            <div class="rule" id="r2"><span class="ri"></span> Uma letra maiúscula</div>
+            <div class="rule" id="r3"><span class="ri"></span> Um número</div>
+          </div>
+        </div>
+        <button type="submit" class="sbtn" id="rb"><span class="sl">Criar conta →</span><div class="sp2"></div></button>
+      </form>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem;font-family:var(--ff-m);font-size:0.58rem;color:var(--dim)">
+      © 2025 Lucas Bittencourt de Oliveira Pina
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Usuários padrão */
+  const DEFAULTS = [
+    { email:'lucaspina020@gmail.com',                  password:'Lucas@2025',  name:'Lucas Pina' },
+    { email:'lucas.pina2@estudante.ifms.edu.br',       password:'ifms2025',    name:'Lucas Pina (IFMS)' },
+    { email:'admin@portfolio.dev',                     password:'Admin@2025',  name:'Admin' }
+  ];
+
+  if (sessionStorage.getItem('lp_token')) window.location.href = 'index.html';
+
+  function getUsers() { try { return JSON.parse(localStorage.getItem('lp_users')||'[]'); } catch { return []; } }
+  function allUsers() { return [...DEFAULTS, ...getUsers()]; }
+  function find(e,p) { return allUsers().find(u => u.email.toLowerCase()===e.toLowerCase().trim() && u.password===p); }
+  function exists(e) { return allUsers().some(u => u.email.toLowerCase()===e.toLowerCase().trim()); }
+  function save(u) { const a=getUsers(); a.push(u); localStorage.setItem('lp_users',JSON.stringify(a)); }
+
+  function sw(t) {
+    ['Login','Reg'].forEach(n => {
+      document.getElementById('p'+n).classList.toggle('active', n.toLowerCase()===t);
+      document.getElementById('tab'+n[0]).classList.toggle('active', n.toLowerCase()===t);
+    });
+  }
+  function showA(id,mid,msg) { document.getElementById(mid).textContent=msg; document.getElementById(id).classList.add('show'); setTimeout(()=>document.getElementById(id).classList.remove('show'),5000); }
+  function ld(btn,on) { btn.disabled=on; btn.classList.toggle('ld',on); }
+  function checkR(v) { document.getElementById('r1').classList.toggle('ok',v.length>=8); document.getElementById('r2').classList.toggle('ok',/[A-Z]/.test(v)); document.getElementById('r3').classList.toggle('ok',/[0-9]/.test(v)); }
+
+  document.getElementById('lf').addEventListener('submit', e => {
+    e.preventDefault();
+    const em=document.getElementById('le').value.trim(), pw=document.getElementById('lp').value, btn=document.getElementById('lb');
+    if (!em) { showA('la','lam','Informe seu e-mail.'); return; }
+    if (!pw) { showA('la','lam','Informe sua senha.'); return; }
+    ld(btn,true);
+    setTimeout(() => {
+      const u = find(em,pw); ld(btn,false);
+      if (u) {
+        sessionStorage.setItem('lp_token', btoa(JSON.stringify({email:u.email,name:u.name,ts:Date.now()})));
+        sessionStorage.setItem('lp_user',  JSON.stringify({email:u.email,name:u.name}));
+        document.getElementById('sov').classList.add('show');
+        setTimeout(() => window.location.href='index.html', 1500);
+      } else { showA('la','lam','E-mail ou senha incorretos.'); document.getElementById('lp').value=''; }
+    }, 800);
+  });
+
+  document.getElementById('rf').addEventListener('submit', e => {
+    e.preventDefault();
+    const nm=document.getElementById('rn').value.trim(), em=document.getElementById('re').value.trim(), pw=document.getElementById('rp').value, btn=document.getElementById('rb');
+    if (nm.length<2)       { showA('ra','ram','Nome muito curto.'); return; }
+    if (!em.includes('@')) { showA('ra','ram','E-mail inválido.'); return; }
+    if (pw.length<8)       { showA('ra','ram','Senha muito curta (mín. 8).'); return; }
+    if (!/[A-Z]/.test(pw)) { showA('ra','ram','Senha precisa de maiúscula.'); return; }
+    if (!/[0-9]/.test(pw)) { showA('ra','ram','Senha precisa de número.'); return; }
+    if (exists(em))        { showA('ra','ram','E-mail já cadastrado.'); return; }
+    ld(btn,true);
+    setTimeout(() => {
+      save({email:em,password:pw,name:nm});
+      sessionStorage.setItem('lp_token', btoa(JSON.stringify({email:em,name:nm,ts:Date.now()})));
+      sessionStorage.setItem('lp_user',  JSON.stringify({email:em,name:nm}));
+      document.getElementById('ro').classList.add('show');
+      ld(btn,false);
+      setTimeout(() => window.location.href='index.html', 1500);
+    }, 800);
+  });
+
+  ['le','lp'].forEach(id => document.getElementById(id)?.addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('lf').requestSubmit(); }));
+
+  const pt = document.getElementById('pt');
+  if (pt) { pt.classList.add('out'); setTimeout(()=>pt.classList.remove('out'),10); }
+</script>
+</body>
+</html>

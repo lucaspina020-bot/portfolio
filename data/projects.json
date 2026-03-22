@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1, "number": "01",
+    "title": "Gerenciamento de Processos",
+    "subtitle": "Maquete Didática — Feicnova 2025",
+    "tag": "Feicnova 2025", "tagType": "featured", "year": "2025",
+    "description": "Projeto apresentado na Feira Científica e Tecnológica do IFMS. Maquete interativa para ensinar algoritmos de escalonamento (FIFO, Round Robin, SJF e Prioridade) transformando conceitos abstratos em experiências concretas.",
+    "highlights": [
+      "90% de engajamento dos alunos nas simulações",
+      "85% de compreensão dos algoritmos de escalonamento",
+      "88% de retenção do conteúdo (quiz pós-atividade)",
+      "30 horas de projeto — certificado FeciNOVA 2025",
+      "Co-autores: Milena Pereira e Blaynne Yamashita"
+    ],
+    "tech": ["Python", "Hardware", "Didática", "Sistemas Operacionais"],
+    "links": {
+      "resumo":    "assets/docs/Resumo_Gerencia_de_processos.pdf",
+      "relatorio": "assets/docs/Relatorio_Processos.pdf",
+      "banner":    "assets/docs/Banner_Processos.pdf",
+      "live":      null
+    }
+  },
+  {
+    "id": 2, "number": "02",
+    "title": "AgroSense",
+    "subtitle": "Monitoramento de Gado com Arduino",
+    "tag": "Em desenvolvimento", "tagType": "wip", "year": "2025",
+    "description": "Sistema IoT para monitorar o rebanho da Fazenda IFMS Nova Andradina com sensores DHT22, LM35 e GPS. Dashboard web com dados em tempo real, mapa Leaflet e sistema completo de autenticação.",
+    "highlights": [
+      "Sensores DHT22 + LM35 (temperatura e umidade)",
+      "Rastreamento GPS do rebanho via Leaflet.js",
+      "Dashboard Chart.js com leituras ao vivo",
+      "Backend Node.js + Express + SQLite",
+      "Autenticação JWT com bcrypt (admin/usuário)"
+    ],
+    "tech": ["Arduino", "JavaScript", "Node.js", "IoT", "Leaflet", "SQLite", "JWT"],
+    "links": {
+      "live":      "agrosense/frontend/pages/login.html",
+      "resumo":    null, "relatorio": null, "banner": null
+    }
+  },
+  {
+    "id": 3, "number": "03",
+    "title": "Portfólio Online",
+    "subtitle": "Site pessoal hospedado no Netlify",
+    "tag": "Online", "tagType": "wip", "year": "2025",
+    "description": "Site portfólio pessoal desenvolvido do zero com HTML, CSS e JavaScript puro. Hospedado gratuitamente no Netlify com domínio customizado.",
+    "highlights": [
+      "HTML5 semântico + CSS3 + JavaScript ES6+",
+      "Design responsivo (mobile first)",
+      "Hospedado no Netlify",
+      "Deploy automático via GitHub"
+    ],
+    "tech": ["HTML5", "CSS3", "JavaScript", "Netlify", "Git"],
+    "links": {
+      "live":      "https://aesthetic-kelpie-d5ef0d.netlify.app/",
+      "resumo":    null, "relatorio": null, "banner": null
+    }
+  }
+]

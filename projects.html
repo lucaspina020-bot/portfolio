@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Projetos — Lucas Pina</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div class="bg-grid"></div>
+<div id="pt"></div>
+
+<header id="site-header">
+  <div class="hdr-inner">
+    <a href="index.html" class="logo"><div class="logo-mark">LP</div>Lucas Pina<span class="logo-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="index.html"    class="nav-link">Início</a>
+      <a href="about.html"    class="nav-link">Sobre</a>
+      <a href="projects.html" class="nav-link active">Projetos</a>
+      <a href="contact.html"  class="nav-link">Contato</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:0.8rem">
+      <span id="uNm" style="font-family:var(--ff-m);font-size:0.6rem;color:var(--muted)">—</span>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+    <button class="menu-btn" id="menu-btn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="nav-mob" id="nav-mob">
+  <button class="nav-mob-close" id="nav-mob-close">✕</button>
+  <a href="index.html"    class="nav-link">Início</a>
+  <a href="about.html"    class="nav-link">Sobre</a>
+  <a href="projects.html" class="nav-link">Projetos</a>
+  <a href="contact.html"  class="nav-link">Contato</a>
+</nav>
+
+<div class="pg-wrap">
+<main>
+  <div class="sec">
+
+    <!-- Hero -->
+    <div class="projects-hero reveal">
+      <span class="lbl">// Projetos</span>
+      <h1>O que eu <em>construí</em></h1>
+      <p style="color:var(--muted);font-size:1rem;max-width:520px;margin-top:1rem;line-height:1.8">
+        Cada projeto representa aprendizado real — de uma feira científica no IFMS a um sistema IoT com Arduino.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:flex;gap:3rem;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:4rem;flex-wrap:wrap" class="reveal">
+      <div><div style="font-family:var(--ff-h);font-weight:900;font-size:2.2rem;color:var(--green);letter-spacing:-0.04em" data-count="3" data-suffix="+">3+</div><div class="lbl" style="color:var(--muted)">Projetos</div></div>
+      <div><div style="font-family:var(--ff-h);font-weight:900;font-size:2.2rem;color:var(--accent);letter-spacing:-0.04em" data-count="90" data-suffix="%">90%</div><div class="lbl" style="color:var(--muted)">Engajamento Feicnova</div></div>
+      <div><div style="font-family:var(--ff-h);font-weight:900;font-size:2.2rem;color:var(--red);letter-spacing:-0.04em">TI</div><div class="lbl" style="color:var(--muted)">Hardware · Web · IoT</div></div>
+    </div>
+
+    <!-- Cards dinâmicos -->
+    <div style="display:flex;flex-direction:column;gap:1.4rem" data-projects="full"></div>
+
+    <!-- CTA -->
+    <div style="margin-top:4rem;text-align:center" class="reveal">
+      <span class="lbl">// Colaboração</span>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:1rem auto;max-width:460px">
+        Quer <span style="color:var(--green)">trabalhar juntos</span>?
+      </h2>
+      <a href="contact.html" class="btn btn-primary btn-lg">Fale comigo →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-copy">© 2025 <span>Lucas Bittencourt de Oliveira Pina</span></div>
+    <div class="ft-links">
+      <a href="https://github.com/lucaspina020-bot" target="_blank" class="ft-link">GitHub</a>
+      <a href="https://wa.me/5567996583158"         target="_blank" class="ft-link">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+<!-- PDF Modal -->
+<div class="modal-ov" id="pdf-modal">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <div class="modal-hd-title" id="modal-title">Documento</div>
+      <div class="modal-hd-acts">
+        <a href="#" id="modal-dl" download class="btn btn-ghost btn-sm"><span class="lbl">⬇ Baixar</span></a>
+        <button class="modal-close" onclick="closePDF()">✕ Fechar</button>
+      </div>
+    </div>
+    <iframe id="modal-iframe" src="" title="PDF"></iframe>
+  </div>
+</div>
+
+<script>
+  const _u = JSON.parse(sessionStorage.getItem('lp_user')||'null');
+  if (!sessionStorage.getItem('lp_token')||!_u) window.location.href='login.html';
+  else document.getElementById('uNm').textContent = _u.name||_u.email;
+  function logout() { sessionStorage.clear(); window.location.href='login.html'; }
+</script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>
